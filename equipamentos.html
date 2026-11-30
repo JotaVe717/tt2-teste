@@ -1,134 +1,193 @@
-<div class="space-y-2.5">
-  <!-- Cabeçalho Compacto -->
-  <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5">
-    <div>
-      <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Equipamento Ideal</span>
-      <h2 class="text-base sm:text-lg font-extrabold text-white leading-tight">Clan Ship • Fairy Gold</h2>
+<div class="bg-[#0b101d] border border-slate-800/90 rounded-2xl overflow-hidden shadow-2xl">
+  
+  <!-- Cabeçalho -->
+  <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-slate-800/80">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8] shrink-0"></span>
+      <h2 class="text-sm sm:text-base font-extrabold tracking-wide text-white flex items-center gap-2 uppercase">
+        <span>Clan Ship</span>
+        <span class="text-amber-400">•</span>
+        <span>Fairy Gold</span>
+      </h2>
     </div>
-    <div class="flex gap-1.5 text-[10px] font-bold">
-      <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Padrão / Mítico</span>
-      <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">Unique</span>
-    </div>
+    <p class="text-[11px] sm:text-xs text-slate-300 font-medium">
+      Equipamentos Ideais <span class="text-slate-500">(Referência Rápida • 1 Print)</span>
+    </p>
   </div>
 
-  <!-- Grid Ultra-Compacto (cabe em 1 print) -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-    
-    <!-- Sword -->
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between gap-2">
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-1">
-          <span class="font-extrabold text-sm text-white">Sword</span>
-          <span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Espada</span>
+  <!-- Cabeçalho das Colunas (Desktop) -->
+  <div class="hidden md:grid md:grid-cols-[180px_1fr_1fr] bg-slate-900/40 border-b border-slate-800/80 text-[11px] font-bold uppercase tracking-wider">
+    <div class="px-5 py-2.5 text-slate-400">Slot</div>
+    <div class="px-5 py-2.5 text-slate-400 border-l border-slate-800/60">Padrão / Mítico</div>
+    <div class="px-5 py-2.5 text-sky-400 border-l border-slate-800/60">Único (Unique)</div>
+  </div>
+
+  <!-- Linhas dos Equipamentos -->
+  <div class="divide-y divide-slate-800/80">
+
+    <!-- SWORD -->
+    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_1fr] items-center hover:bg-slate-800/20 transition-colors">
+      <div class="flex items-center gap-3 px-4 sm:px-5 pt-3.5 pb-2 md:py-3.5">
+        <div class="w-9 h-9 rounded-lg bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
+          <i data-lucide="sword" class="w-4 h-4"></i>
         </div>
-        <div class="text-xs">
-          <div class="text-[10px] font-bold uppercase text-amber-400">Primary Bonus</div>
-          <div class="text-slate-100 font-semibold">All Damage, Critical, All Hero</div>
-        </div>
-        <div class="text-xs">
-          <div class="text-[10px] font-bold uppercase text-slate-400">Secondary Bonus</div>
-          <div class="text-slate-300">All Spell • War Cry • Thunder Ship</div>
+        <div>
+          <div class="text-sm font-extrabold text-white tracking-wide leading-tight">SWORD</div>
+          <div class="text-[11px] text-slate-400">Espada</div>
         </div>
       </div>
-      <div class="bg-sky-950/40 border border-sky-500/25 rounded-lg px-2.5 py-1.5 text-xs">
-        <div class="text-[10px] font-bold uppercase text-sky-400">Unique</div>
-        <div class="font-bold text-sky-200 leading-snug">Alpha Heart Blade / The Retaliator Reforged</div>
-        <div class="text-[11px] text-slate-300 mt-0.5"><span class="text-slate-400">Sec:</span> War Cry • Thunder Ship</div>
+
+      <div class="px-4 sm:px-5 py-2 md:py-3.5 md:border-l border-slate-800/60 space-y-1 text-xs sm:text-[13px]">
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 mr-1.5">Primário:</span>
+          <span class="font-bold text-white">All Damage, Critical, All Hero</span>
+        </div>
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Secundário:</span>
+          <span class="text-slate-200">All Spell, War Cry, Thunder Ship</span>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 pt-1.5 pb-3.5 md:py-3.5 md:border-l border-slate-800/60 space-y-1 text-xs sm:text-[13px]">
+        <div class="font-bold text-sky-400 leading-snug">
+          Alpha Heart Blade <span class="text-slate-500 font-normal">/</span> The Retaliator Reforged
+        </div>
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Secundário:</span>
+          <span class="text-slate-200">War Cry, Thunder Ship</span>
+        </div>
       </div>
     </div>
 
-    <!-- Helmet -->
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between gap-2">
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-1">
-          <span class="font-extrabold text-sm text-white">Helmet</span>
-          <span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Elmo</span>
+    <!-- HELMET -->
+    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_1fr] items-center hover:bg-slate-800/20 transition-colors">
+      <div class="flex items-center gap-3 px-4 sm:px-5 pt-3.5 pb-2 md:py-3.5">
+        <div class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+          <i data-lucide="hard-hat" class="w-4 h-4"></i>
         </div>
-        <div class="text-xs">
-          <div class="text-[10px] font-bold uppercase text-amber-400">Primary Bonus</div>
-          <div class="text-slate-100 font-semibold">Highest Hero</div>
-        </div>
-        <div class="text-xs">
-          <div class="text-[10px] font-bold uppercase text-slate-400">Secondary Bonus</div>
-          <div class="text-slate-300">All Damage • Critical • Clan Ship</div>
+        <div>
+          <div class="text-sm font-extrabold text-white tracking-wide leading-tight">HELMET</div>
+          <div class="text-[11px] text-slate-400">Capacete</div>
         </div>
       </div>
-      <div class="bg-sky-950/40 border border-sky-500/25 rounded-lg px-2.5 py-1.5 text-xs">
-        <div class="text-[10px] font-bold uppercase text-sky-400">Unique</div>
-        <div class="font-bold text-sky-200 leading-snug">Elder Snow Cap</div>
-        <div class="text-[11px] text-slate-300 mt-0.5"><span class="text-slate-400">Sec:</span> Clan Ship • All / Critical Damage</div>
+
+      <div class="px-4 sm:px-5 py-2 md:py-3.5 md:border-l border-slate-800/60 space-y-1 text-xs sm:text-[13px]">
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 mr-1.5">Primário:</span>
+          <span class="font-bold text-white">Highest Hero</span>
+        </div>
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Secundário:</span>
+          <span class="text-slate-200">All Damage, Critical, Clan Ship</span>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 pt-1.5 pb-3.5 md:py-3.5 md:border-l border-slate-800/60 space-y-1 text-xs sm:text-[13px]">
+        <div class="font-bold text-sky-400 leading-snug">Elder Snow Cap</div>
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Secundário:</span>
+          <span class="text-slate-200">Clan Ship, All / Critical Damage</span>
+        </div>
       </div>
     </div>
 
-    <!-- Armor -->
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between gap-2">
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-1">
-          <span class="font-extrabold text-sm text-white">Armor</span>
-          <span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Armadura</span>
+    <!-- ARMOR -->
+    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_1fr] items-center hover:bg-slate-800/20 transition-colors">
+      <div class="flex items-center gap-3 px-4 sm:px-5 pt-3.5 pb-2 md:py-3.5">
+        <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
         </div>
-        <div class="text-xs">
-          <div class="text-[10px] font-bold uppercase text-amber-400">Primary Bonus</div>
-          <div class="text-slate-100 font-semibold">All, Jackpot, Chesterson</div>
-        </div>
-        <div class="text-xs">
-          <div class="text-[10px] font-bold uppercase text-slate-400">Secondary Bonus</div>
-          <div class="text-slate-300">Fairy Gold • Jackpot • Specialty Gold</div>
+        <div>
+          <div class="text-sm font-extrabold text-white tracking-wide leading-tight">ARMOR</div>
+          <div class="text-[11px] text-slate-400">Armadura</div>
         </div>
       </div>
-      <div class="bg-sky-950/40 border border-sky-500/25 rounded-lg px-2.5 py-1.5 text-xs">
-        <div class="text-[10px] font-bold uppercase text-sky-400">Unique</div>
-        <div class="font-bold text-sky-200 leading-snug">Titania's Garb</div>
-        <div class="text-[11px] text-slate-300 mt-0.5"><span class="text-slate-400">Sec:</span> Legacy Gold • Fairy Gold • Specialty Gold</div>
+
+      <div class="px-4 sm:px-5 py-2 md:py-3.5 md:border-l border-slate-800/60 space-y-1 text-xs sm:text-[13px]">
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 mr-1.5">Primário:</span>
+          <span class="font-bold text-white">All, Jackpot, Chesterson</span>
+        </div>
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Secundário:</span>
+          <span class="text-slate-200">Fairy Gold, Jackpot, Specialty Gold</span>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 pt-1.5 pb-3.5 md:py-3.5 md:border-l border-slate-800/60 space-y-1 text-xs sm:text-[13px]">
+        <div class="font-bold text-sky-400 leading-snug">Titania's Garb</div>
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Secundário:</span>
+          <span class="text-slate-200">Legacy Gold, Fairy Gold, Specialty Gold</span>
+        </div>
       </div>
     </div>
 
-    <!-- Aura -->
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between gap-2">
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-1">
-          <span class="font-extrabold text-sm text-white">Aura</span>
-          <span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Aura</span>
+    <!-- AURA -->
+    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_1fr] items-center hover:bg-slate-800/20 transition-colors">
+      <div class="flex items-center gap-3 px-4 sm:px-5 pt-3.5 pb-2 md:py-3.5">
+        <div class="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
         </div>
-        <div class="text-xs">
-          <div class="text-[10px] font-bold uppercase text-amber-400">Primary Bonus</div>
-          <div class="text-slate-100 font-semibold">Sword, Helmet, Slash</div>
-        </div>
-        <div class="text-xs">
-          <div class="text-[10px] font-bold uppercase text-slate-400">Secondary Bonus</div>
-          <div class="text-slate-300">Stage / Titan Skip • Mana Boost • Multiple Fairy</div>
+        <div>
+          <div class="text-sm font-extrabold text-white tracking-wide leading-tight">AURA</div>
+          <div class="text-[11px] text-slate-400">Aura</div>
         </div>
       </div>
-      <div class="bg-sky-950/40 border border-sky-500/25 rounded-lg px-2.5 py-1.5 text-xs">
-        <div class="text-[10px] font-bold uppercase text-sky-400">Unique</div>
-        <div class="font-bold text-sky-200 leading-snug">Sophia's Faith / Gulbrand's Rally</div>
-        <div class="text-[11px] text-slate-300 mt-0.5"><span class="text-slate-400">Sec:</span> Stage / Titan Skip • Mana Boost</div>
+
+      <div class="px-4 sm:px-5 py-2 md:py-3.5 md:border-l border-slate-800/60 space-y-1 text-xs sm:text-[13px]">
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 mr-1.5">Primário:</span>
+          <span class="font-bold text-white">Sword, Helmet, Slash</span>
+        </div>
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Secundário:</span>
+          <span class="text-slate-200">Stage / Titan Skip, Mana Boost, Multiple Fairy</span>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 pt-1.5 pb-3.5 md:py-3.5 md:border-l border-slate-800/60 space-y-1 text-xs sm:text-[13px]">
+        <div class="font-bold text-sky-400 leading-snug">
+          Sophia's Faith <span class="text-slate-500 font-normal">/</span> Gulbrand's Rally
+        </div>
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Secundário:</span>
+          <span class="text-slate-200">Stage / Titan Skip, Mana Boost</span>
+        </div>
       </div>
     </div>
 
-    <!-- Slash -->
-    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between gap-2 sm:col-span-2 lg:col-span-1">
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-1">
-          <span class="font-extrabold text-sm text-white">Slash</span>
-          <span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Rastro</span>
+    <!-- SLASH -->
+    <div class="grid grid-cols-1 md:grid-cols-[180px_1fr_1fr] items-center hover:bg-slate-800/20 transition-colors">
+      <div class="flex items-center gap-3 px-4 sm:px-5 pt-3.5 pb-2 md:py-3.5">
+        <div class="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+          <i data-lucide="zap" class="w-4 h-4"></i>
         </div>
-        <div class="text-xs">
-          <div class="text-[10px] font-bold uppercase text-amber-400">Primary Bonus</div>
-          <div class="text-slate-100 font-semibold">Clan Ship</div>
-        </div>
-        <div class="text-xs">
-          <div class="text-[10px] font-bold uppercase text-slate-400">Secondary Bonus</div>
-          <div class="text-slate-300">All Probability • Portar • Companion Cooldown Red.</div>
+        <div>
+          <div class="text-sm font-extrabold text-white tracking-wide leading-tight">SLASH</div>
+          <div class="text-[11px] text-slate-400">Corte</div>
         </div>
       </div>
-      <div class="bg-sky-950/40 border border-sky-500/25 rounded-lg px-2.5 py-1.5 text-xs">
-        <div class="text-[10px] font-bold uppercase text-sky-400">Unique</div>
-        <div class="font-bold text-sky-200 leading-snug">Power of D.O.S.</div>
-        <div class="text-[11px] text-slate-300 mt-0.5"><span class="text-slate-400">Sec:</span> Portar • All Probability</div>
+
+      <div class="px-4 sm:px-5 py-2 md:py-3.5 md:border-l border-slate-800/60 space-y-1 text-xs sm:text-[13px]">
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 mr-1.5">Primário:</span>
+          <span class="font-bold text-white">Clan Ship</span>
+        </div>
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Secundário:</span>
+          <span class="text-slate-200">All Probability, Portar, Companion Cooldown Red.</span>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 pt-1.5 pb-3.5 md:py-3.5 md:border-l border-slate-800/60 space-y-1 text-xs sm:text-[13px]">
+        <div class="font-bold text-sky-400 leading-snug">Power of D.O.S.</div>
+        <div class="leading-snug">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">Secundário:</span>
+          <span class="text-slate-200">Portar, All Probability</span>
+        </div>
       </div>
     </div>
 
   </div>
 </div>
-```[cite: 1]
