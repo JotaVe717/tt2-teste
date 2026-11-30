@@ -1,77 +1,146 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Hub TT2 - Clã</title>
   
-  <!-- 1. Tailwind CSS (Design) -->
+  <!-- 1. Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- 2. HTMX (Trocar conteúdo sem recarregar a página) -->
+  <!-- 2. HTMX -->
   <script src="https://unpkg.com/htmx.org@1.9.10"></script>
 
-  <!-- 3. Alpine.js (Para a barra de pesquisa funcionar) -->
+  <!-- 3. Alpine.js -->
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   
-  <!-- 4. Lucide (Ícones do menu) -->
+  <!-- 4. Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style> body { font-family: 'Inter', sans-serif; } </style>
+  <style>
+    body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 flex min-h-screen">
+<body class="bg-slate-950 text-slate-100 flex flex-col md:flex-row min-h-screen overflow-x-hidden" x-data="{ menuAberto: false, abaAtiva: '' }">
 
-  <!-- Menu Lateral -->
-  <aside class="w-72 bg-slate-900 border-r border-slate-800 p-6 flex flex-col gap-4">
-    <div class="flex items-center gap-3 mb-6">
-      <i data-lucide="shield" class="w-8 h-8 text-amber-500"></i>
-      <h2 class="text-xl font-extrabold text-white">Hub do Clã</h2>
+  <!-- Cabeçalho Mobile -->
+  <header class="md:hidden sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <i data-lucide="shield" class="w-6 h-6 text-amber-500"></i>
+      <h1 class="text-base font-extrabold text-white tracking-tight">Hub do Clã</h1>
     </div>
-    
-    <!-- Botão HTMX Corrigido -->
-    <button 
-      hx-get="tabela-aflicoes.html" 
-      hx-target="#conteudo-principal" 
-      hx-swap="innerHTML"
-      class="flex items-center gap-3 w-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white py-3 px-4 rounded-xl transition-colors font-semibold border border-transparent hover:border-slate-600 text-left cursor-pointer">
-      <i data-lucide="flask-conical" class="w-5 h-5 text-emerald-400"></i>
-      Tabela de Aflições
+    <button @click="menuAberto = true" class="p-2 rounded-lg bg-slate-800 text-slate-300 active:scale-95 transition">
+      <i data-lucide="menu" class="w-5 h-5"></i>
     </button>
+  </header>
+
+  <!-- Overlay Mobile -->
+  <div 
+    x-show="menuAberto" 
+    x-transition.opacity 
+    @click="menuAberto = false" 
+    class="fixed inset-0 bg-black/60 z-30 md:hidden"
+    style="display: none;">
+  </div>
+
+  <!-- Menu Lateral (Desktop fixo / Mobile Drawer) -->
+  <aside 
+    :class="menuAberto ? 'translate-x-0' : '-translate-x-full'"
+    class="fixed inset-y-0 left-0 z-40 w-72 bg-slate-900 border-r border-slate-800 p-5 flex flex-col gap-3 transform md:translate-x-0 md:static transition-transform duration-200 ease-out">
     
-    <!-- Botão Otimizador de Skill Tree -->
-<button 
-  hx-get="arvore.html" 
-  hx-target="#conteudo-principal" 
-  hx-swap="innerHTML"
-  class="flex items-center gap-3 w-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white py-3 px-4 rounded-xl transition-colors font-semibold border border-transparent hover:border-slate-600 text-left cursor-pointer">
-  <i data-lucide="git-branch" class="w-5 h-5 text-cyan-400"></i>
-  Otimizador de Skills
-</button>
-    
-    <!-- Botão HTMX Corrigido -->
-    <button 
-  hx-get="reducoes.html" 
-  hx-target="#conteudo-principal" 
-  hx-swap="innerHTML"
-  class="flex items-center gap-3 w-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white py-3 px-4 rounded-xl transition-colors font-semibold border border-transparent hover:border-slate-600 text-left cursor-pointer">
-  <i data-lucide="trending-down" class="w-5 h-5 text-purple-400"></i>
-  Tabela de Reduções
-</button>
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-3">
+        <i data-lucide="shield" class="w-7 h-7 text-amber-500"></i>
+        <h2 class="text-lg font-extrabold text-white">Hub do Clã</h2>
+      </div>
+      <button @click="menuAberto = false" class="md:hidden p-1.5 rounded-lg text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-2">
+      <!-- Equipamentos CS + Fairy -->
+      <button 
+        hx-get="equipamentos.html" 
+        hx-target="#conteudo-principal" 
+        hx-swap="innerHTML"
+        @click="abaAtiva = 'equipamentos'; menuAberto = false"
+        :class="abaAtiva === 'equipamentos' ? 'bg-amber-500/15 border-amber-500/40 text-amber-300' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-transparent'"
+        class="flex items-center gap-3 w-full hover:text-white py-3 px-4 rounded-xl transition-colors font-semibold border text-left cursor-pointer text-sm">
+        <i data-lucide="crown" class="w-5 h-5 text-amber-400 shrink-0"></i>
+        Equipamentos CS
+      </button>
+
+      <!-- Tabela de Aflições -->
+      <button 
+        hx-get="tabela-aflicoes.html" 
+        hx-target="#conteudo-principal" 
+        hx-swap="innerHTML"
+        @click="abaAtiva = 'aflicoes'; menuAberto = false"
+        :class="abaAtiva === 'aflicoes' ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-transparent'"
+        class="flex items-center gap-3 w-full hover:text-white py-3 px-4 rounded-xl transition-colors font-semibold border text-left cursor-pointer text-sm">
+        <i data-lucide="flask-conical" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        Tabela de Aflições
+      </button>
+      
+      <!-- Otimizador de Skills -->
+      <button 
+        hx-get="arvore.html" 
+        hx-target="#conteudo-principal" 
+        hx-swap="innerHTML"
+        @click="abaAtiva = 'arvore'; menuAberto = false"
+        :class="abaAtiva === 'arvore' ? 'bg-cyan-500/15 border-cyan-500/40 text-cyan-300' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-transparent'"
+        class="flex items-center gap-3 w-full hover:text-white py-3 px-4 rounded-xl transition-colors font-semibold border text-left cursor-pointer text-sm">
+        <i data-lucide="git-branch" class="w-5 h-5 text-cyan-400 shrink-0"></i>
+        Otimizador de Skills
+      </button>
+      
+      <!-- Tabela de Reduções -->
+      <button 
+        hx-get="reducoes.html" 
+        hx-target="#conteudo-principal" 
+        hx-swap="innerHTML"
+        @click="abaAtiva = 'reducoes'; menuAberto = false"
+        :class="abaAtiva === 'reducoes' ? 'bg-purple-500/15 border-purple-500/40 text-purple-300' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-transparent'"
+        class="flex items-center gap-3 w-full hover:text-white py-3 px-4 rounded-xl transition-colors font-semibold border text-left cursor-pointer text-sm">
+        <i data-lucide="trending-down" class="w-5 h-5 text-purple-400 shrink-0"></i>
+        Tabela de Reduções
+      </button>
+    </nav>
   </aside>
 
+  <!-- Barra Inferior Rápida (Mobile) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-slate-900/95 backdrop-blur border-t border-slate-800 grid grid-cols-4 gap-1 p-1.5">
+    <button hx-get="equipamentos.html" hx-target="#conteudo-principal" hx-swap="innerHTML" @click="abaAtiva = 'equipamentos'" :class="abaAtiva === 'equipamentos' ? 'text-amber-400 bg-amber-500/10' : 'text-slate-400'" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-[10px] font-bold">
+      <i data-lucide="crown" class="w-4 h-4 mb-0.5"></i>
+      Equips
+    </button>
+    <button hx-get="tabela-aflicoes.html" hx-target="#conteudo-principal" hx-swap="innerHTML" @click="abaAtiva = 'aflicoes'" :class="abaAtiva === 'aflicoes' ? 'text-emerald-400 bg-emerald-500/10' : 'text-slate-400'" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-[10px] font-bold">
+      <i data-lucide="flask-conical" class="w-4 h-4 mb-0.5"></i>
+      Aflições
+    </button>
+    <button hx-get="arvore.html" hx-target="#conteudo-principal" hx-swap="innerHTML" @click="abaAtiva = 'arvore'" :class="abaAtiva === 'arvore' ? 'text-cyan-400 bg-cyan-500/10' : 'text-slate-400'" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-[10px] font-bold">
+      <i data-lucide="git-branch" class="w-4 h-4 mb-0.5"></i>
+      Skills
+    </button>
+    <button hx-get="reducoes.html" hx-target="#conteudo-principal" hx-swap="innerHTML" @click="abaAtiva = 'reducoes'" :class="abaAtiva === 'reducoes' ? 'text-purple-400 bg-purple-500/10' : 'text-slate-400'" class="flex flex-col items-center justify-center py-1.5 rounded-lg text-[10px] font-bold">
+      <i data-lucide="trending-down" class="w-4 h-4 mb-0.5"></i>
+      Reduções
+    </button>
+  </nav>
+
   <!-- Ecrã Principal -->
-  <main class="flex-1 p-10">
-    <!-- O id "conteudo-principal" é onde o HTMX vai injetar a tabela -->
-    <div id="conteudo-principal" class="w-full max-w-4xl mx-auto">
+  <main class="flex-1 p-3 sm:p-6 md:p-8 pb-20 md:pb-8">
+    <div id="conteudo-principal" class="w-full max-w-5xl mx-auto">
       
       <!-- Ecrã de Boas-vindas -->
-      <div class="text-center py-20">
+      <div class="text-center py-16 md:py-24">
         <div class="flex justify-center mb-4">
-          <i data-lucide="swords" class="w-16 h-16 text-slate-700"></i>
+          <i data-lucide="swords" class="w-14 h-14 text-slate-700"></i>
         </div>
-        <h1 class="text-3xl font-bold text-slate-400">Bem-vindo ao Hub</h1>
-        <p class="text-slate-500 mt-2">Selecione uma ferramenta no menu lateral.</p>
+        <h1 class="text-2xl md:text-3xl font-bold text-slate-400">Bem-vindo ao Hub</h1>
+        <p class="text-slate-500 text-sm mt-2">Selecione uma ferramenta no menu.</p>
       </div>
 
     </div>
@@ -79,6 +148,10 @@
 
   <script>
     lucide.createIcons();
+    // Recria ícones Lucide sempre que o HTMX carregar um novo fragmento
+    document.body.addEventListener('htmx:afterSwap', () => {
+      lucide.createIcons();
+    });
   </script>
   
 </body>
